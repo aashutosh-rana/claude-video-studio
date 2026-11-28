@@ -1,0 +1,10 @@
+yb.ground(700, "#6f604a")
+yb.water(700, 0.5, "#1e4f73")
+dam = yb.dam("dam", (0, 0, 0), width=170, height=60, base=52, top=8, color="#b9b4a8")
+rocks = [yb.box(f"rock{i}", (-70 + i * 35, 70, 12 + (i % 2) * 6), (30, 40, 24), "#8a6f55" if i != 3 else "#a0452e") for i in range(5)]
+cam, target = yb.camera((240, -280, 130), (0, 20, 25))
+yb.orbit(cam, (0, 20, 25), radius=320, height=120, start_deg=-60, end_deg=-25)
+yb.sun(3.0)
+yb.cutaway(dam, 8, 45, axis="y")
+yb.exploded_view(rocks, 55, 110, distance=1.9, center=(0, 70, 0))
+yb.label("Weak ancient rock", (40, 70, 70), size=9)

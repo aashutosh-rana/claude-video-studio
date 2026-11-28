@@ -1,0 +1,17 @@
+{
+  "description": "Investigative documentary presented by the Professor: archive photos, maps, minute-by-minute timelines, Failure Clock, Case File and Verdict. Best for disasters, history and true stories (15-30 min).",
+  "host": "professor",
+  "host_defaults": {"first": "full", "last": "full", "default": "corner", "first_fx": ["walk_in"], "last_fx": ["wave_out"]},
+  "voice": {"voice": "Charon", "style": "warm, wise elderly professor telling a gripping true story; measured pace, gentle gravitas, a hint of dry humour"},
+  "theme": {"bg": "#0f172a", "fg": "#ffffff", "accent": "#f59e0b", "muted": "#94a3b8", "danger": "#ef4444", "paper": "#efe6d2", "ink": "#2b2118", "fontHeading": "Oswald", "fontBody": "Inter", "fontMono": "SpecialElite"},
+  "look": "none",
+  "photo_sources": ["wikimedia", "openverse", "pexels"],
+  "captions": {"mode": "outline", "size": 58},
+  "transitions": {"default": "cut", "section": "flash"},
+  "auto_sfx": true,
+  "progress_bar": true,
+  "chapter_titles": true,
+  "music": {"default_mood": "investigation", "volume": 0.2},
+  "ambience": "none",
+  "wpm": 150
+}

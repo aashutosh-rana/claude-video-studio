@@ -1,0 +1,86 @@
+{
+  "title": "Declared Safe. Twelve Hours Later, It Was Gone.",
+  "description": "On 12 March 1928, the engineer who built the St. Francis Dam inspected a leak and declared it safe. Just before midnight, the dam collapsed. A short cinematic retelling.\n\nSubscribe for more stories of engineering disasters.",
+  "tags": ["St. Francis Dam", "1928", "dam failure", "William Mulholland", "engineering disasters"],
+  "thumbnail": {"text": "Declared safe", "asset": "dam_after", "highlight": ["safe"], "marks": [{"type": "arrow", "x": 0.5, "y": 0.45}], "badge": "1928"},
+  "assets": {
+    "dam_before": {"file": "File:The St. Francis Dam.jpg"},
+    "dam_after": {"file": "File:St. Francis Dam after the 1928 failure.jpg"},
+    "standing": {"file": "File:Standing section.jpg"},
+    "mulholland": {"file": "File:William Mulholland, 1924.jpg"}
+  },
+  "sections": [
+    {
+      "heading": "The Last Inspection",
+      "mood": "tension",
+      "scenes": [
+        {
+          "id": "st01_dam",
+          "narration": "On the morning of the twelfth of March, nineteen twenty eight, the dam keeper reported a new leak.",
+          "visual": {"kind": "photo", "asset": "dam_before"},
+          "look": "cold"
+        },
+        {
+          "id": "st02_ledger",
+          "narration": "The man who built the dam came to look. He judged the leak normal, and the dam safe.",
+          "visual": {"kind": "motion", "component": "WarningLedger", "props": {"title": "On record", "entries": [{"date": "1926-27", "text": "Cracks appear as the reservoir fills", "status": "NOTED"}, {"date": "12 Mar 1928", "text": "New leak at the western abutment", "status": "DECLARED SAFE"}]}},
+          "overlays": [{"component": "LowerThird", "props": {"name": "William Mulholland", "role": "Chief engineer", "image": "asset:mulholland", "start": 0.5}}]
+        }
+      ]
+    },
+    {
+      "heading": "Midnight",
+      "mood": "tension",
+      "ambience": "rain",
+      "scenes": [
+        {
+          "id": "st03_cutaway",
+          "narration": "But the dam was anchored into weak, ancient rock. As water soaked in, the ground beneath it began to give way.",
+          "visual": {"kind": "blender", "samples": 16},
+          "transition": "fade"
+        },
+        {
+          "id": "st04_force",
+          "narration": "Water pushed on the wall, and the support at one end was slowly failing.",
+          "visual": {"kind": "motion", "component": "ForceDiagram", "props": {"title": "Load on the wall", "nodes": {"a": [0.18, 0.8], "b": [0.5, 0.8], "c": [0.82, 0.8], "d": [0.5, 0.3]}, "members": [{"a": "a", "b": "b", "stress": 0.4}, {"a": "b", "b": "c", "stress": 0.4}, {"a": "a", "b": "d", "stress": -0.6}, {"a": "d", "b": "c", "stress": -0.95, "label": "Failing abutment"}, {"a": "d", "b": "b", "stress": 0.2}], "loads": [{"node": "d", "dx": 1, "dy": 0.2, "magnitude": "Water pressure"}], "supports": [{"node": "a", "type": "fixed"}, {"node": "c", "type": "fixed"}], "failAt": 3}}
+        },
+        {
+          "id": "st05_collapse",
+          "narration": "Just before midnight, it collapsed.",
+          "visual": {"kind": "blender", "samples": 16},
+          "silence_before": true,
+          "transition": "glitch",
+          "sfx": [{"type": "riser", "at": 0.0}, {"type": "boom", "at": 0.2}]
+        },
+        {
+          "id": "st06_flood",
+          "narration": "A wall of water roared down the canyon. It took about five and a half hours to reach the sea.",
+          "visual": {"kind": "motion", "component": "FloodFront", "props": {"image": "asset:dam_after", "path": [[0.12, 0.25], [0.35, 0.4], [0.55, 0.45], [0.75, 0.62], [0.92, 0.8]], "depthM": 50, "lengthKm": 87, "realMinutes": 330, "frictionFactor": 0.1, "label": "Flood front"}}
+        }
+      ]
+    },
+    {
+      "heading": "The Path of the Water",
+      "mood": "sorrow",
+      "scenes": [
+        {
+          "id": "st07_map",
+          "narration": "The flood followed the Santa Clara River all the way to the Pacific, through towns that were asleep.",
+          "visual": {"kind": "motion", "component": "MapScene", "props": {"view": {"center": [-118.85, 34.38], "spanKm": 110}, "from": {"center": [-118.5, 34.2], "spanKm": 600}, "title": "San Francisquito Canyon to the sea", "routes": [{"coords": [[-118.512, 34.547], [-118.58, 34.43], [-118.75, 34.39], [-118.95, 34.36], [-119.1, 34.3], [-119.26, 34.23]], "label": "Flood wave", "marker": "person", "color": "#e11d48", "card": {"name": "87 km to the sea"}, "start": 0.3, "end": 0.95}], "points": [{"lon": -118.512, "lat": 34.547, "label": "St. Francis Dam", "at": 0.25, "pulse": true}]}}
+        },
+        {
+          "id": "st08_headline",
+          "narration": "More than four hundred people were killed. It remains one of America's deadliest engineering failures.",
+          "visual": {"kind": "motion", "component": "Headline", "props": {"paper": "The Valley Gazette", "date": "Wednesday, 14 March 1928", "headline": "Dam bursts in the night", "subhead": "Hundreds lost as flood sweeps valley to the sea", "image": "asset:dam_after"}},
+          "transition": "page"
+        },
+        {
+          "id": "st09_scale",
+          "narration": "The wall had stood roughly as tall as a twenty storey building. Only one piece was left standing.",
+          "visual": {"kind": "blender", "samples": 16},
+          "transition": "black"
+        }
+      ]
+    }
+  ]
+}

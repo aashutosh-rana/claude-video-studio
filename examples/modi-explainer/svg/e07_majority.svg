@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <rect width="1920" height="1080" fill="#111827"/>
+  <path d="M460,700 A500,500 0 0 1 1460,700" fill="none" stroke="#9ca3af" stroke-width="14"/>
+  <path d="M560,700 A400,400 0 0 1 1360,700" fill="none" stroke="#9ca3af" stroke-width="14"/>
+  <path d="M660,700 A300,300 0 0 1 1260,700" fill="none" stroke="#9ca3af" stroke-width="14"/>
+  <line x1="960" y1="150" x2="960" y2="720" stroke="#22d3ee" stroke-width="8" stroke-dasharray="20 14"/>
+  <text x="960" y="120" fill="#22d3ee" font-size="56" text-anchor="middle" font-family="Helvetica" font-weight="bold">272 = MAJORITY</text>
+  <text x="960" y="810" fill="#ffffff" font-size="72" text-anchor="middle" font-family="Helvetica" font-weight="bold">543 SEATS IN THE LOK SABHA</text>
+</svg>

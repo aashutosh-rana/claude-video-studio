@@ -1,0 +1,18 @@
+{
+  "description": "How-to and software tutorials: screen recordings with zooms, key phrases, numbered steps and recap checklists; the Professor in the corner (or none). 16:9 for YouTube; 9:16 for quick tips.",
+  "format": "16:9",
+  "host": "professor",
+  "host_defaults": {"first": "full", "last": "full", "default": "corner", "first_fx": ["wave_in"], "last_fx": ["wave_out"]},
+  "voice": {"voice": "Kore", "style": "clear, friendly teacher; steady pace, emphasise each step"},
+  "theme": {"bg": "#0f172a", "fg": "#ffffff", "accent": "#22c55e", "muted": "#94a3b8", "danger": "#ef4444", "paper": "#fafaf9", "ink": "#1c1917", "fontHeading": "Montserrat", "fontBody": "Inter", "fontMono": "SpaceMono"},
+  "look": "none",
+  "photo_sources": ["pexels", "openverse", "wikimedia"],
+  "captions": {"mode": "box", "size": 52},
+  "transitions": {"default": "cut", "section": "slide"},
+  "auto_sfx": true,
+  "progress_bar": true,
+  "chapter_titles": true,
+  "music": {"default_mood": "wonder", "volume": 0.12},
+  "ambience": "none",
+  "wpm": 150
+}

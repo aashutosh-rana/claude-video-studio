@@ -1,0 +1,317 @@
+{
+  "title": "Narendra Modi, Explained",
+  "description": "Who is Narendra Modi, how did he become Prime Minister of India, and why does he divide opinion? A short, neutral explainer.\n\nSubscribe for more explainers.",
+  "tags": [
+    "Narendra Modi",
+    "India",
+    "Prime Minister",
+    "explained",
+    "Indian politics"
+  ],
+  "thumbnail": {
+    "text": "Modi explained",
+    "asset": "modi",
+    "highlight": [
+      "Modi"
+    ],
+    "expression": "thinking",
+    "pose": "thinking"
+  },
+  "assets": {
+    "modi": {
+      "file": "File:Narendra Damodardas Modi.jpg"
+    },
+    "parliament": {
+      "file": "File:Sansad Bhavan-2.jpg"
+    },
+    "vadnagar": {
+      "file": "File:Vadnagar's Kirti Toran full shot with beautiful clouds.JPG"
+    }
+  },
+  "sections": [
+    {
+      "heading": "Who is he?",
+      "scenes": [
+        {
+          "id": "e01_hook",
+          "narration": "From a small town in Gujarat to leading the world's most populous country. Let's explain Narendra Modi.",
+          "visual": {
+            "kind": "motion",
+            "component": "KineticText",
+            "props": {
+              "lines": [
+                "From a small town",
+                "to leading",
+                "1.4 billion people"
+              ],
+              "emphasis": [
+                "1.4",
+                "billion"
+              ]
+            }
+          }
+        },
+        {
+          "id": "e02_portrait",
+          "narration": "Narendra Modi has been Prime Minister of India since twenty fourteen, and is one of the most recognisable leaders on Earth.",
+          "visual": {
+            "kind": "parallax",
+            "asset": "modi",
+            "motion": "push"
+          },
+          "overlays": [
+            {
+              "component": "LowerThird",
+              "props": {
+                "name": "Narendra Modi",
+                "role": "Prime Minister of India since 2014",
+                "start": 0.6
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Early life",
+      "scenes": [
+        {
+          "id": "e03_map",
+          "narration": "He was born in nineteen fifty in Vadnagar, a small town in the western state of Gujarat.",
+          "visual": {
+            "kind": "motion",
+            "component": "MapScene",
+            "props": {
+              "from": {
+                "center": [
+                  60,
+                  25
+                ],
+                "spanKm": 12000
+              },
+              "view": {
+                "center": [
+                  77,
+                  23
+                ],
+                "spanKm": 3600
+              },
+              "areas": [
+                {
+                  "name": "India",
+                  "at": 0.3
+                }
+              ],
+              "points": [
+                {
+                  "lon": 72.64,
+                  "lat": 23.79,
+                  "label": "Vadnagar",
+                  "at": 0.5,
+                  "pulse": true
+                },
+                {
+                  "lon": 77.21,
+                  "lat": 28.61,
+                  "label": "New Delhi",
+                  "at": 0.7
+                }
+              ],
+              "title": "India"
+            }
+          }
+        },
+        {
+          "id": "e04_town",
+          "narration": "It's a long way from Vadnagar to New Delhi, and his route ran through decades of party work.",
+          "visual": {
+            "kind": "photo",
+            "asset": "vadnagar"
+          },
+          "look": "kodachrome",
+          "host": "pop",
+          "expression": "smile"
+        },
+        {
+          "id": "e05_timeline",
+          "narration": "He became Chief Minister of Gujarat in two thousand one, then Prime Minister in twenty fourteen, winning again in twenty nineteen and twenty twenty four.",
+          "visual": {
+            "kind": "motion",
+            "component": "Timeline",
+            "props": {
+              "title": "Key dates",
+              "events": [
+                {
+                  "date": "1950",
+                  "label": "Born in Vadnagar"
+                },
+                {
+                  "date": "2001",
+                  "label": "Chief Minister of Gujarat"
+                },
+                {
+                  "date": "2014",
+                  "label": "Prime Minister"
+                },
+                {
+                  "date": "2019",
+                  "label": "Re-elected"
+                },
+                {
+                  "date": "2024",
+                  "label": "Third term"
+                }
+              ],
+              "highlight": 2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "heading": "How he won",
+      "scenes": [
+        {
+          "id": "e06_seats",
+          "narration": "Look at his party's seats in parliament. The BJP jumped from one hundred and sixteen to two hundred and eighty two in twenty fourteen.",
+          "visual": {
+            "kind": "motion",
+            "component": "LineChart",
+            "props": {
+              "title": "BJP seats in the Lok Sabha",
+              "points": [
+                {
+                  "x": "2009",
+                  "y": 116
+                },
+                {
+                  "x": "2014",
+                  "y": 282
+                },
+                {
+                  "x": "2019",
+                  "y": 303
+                },
+                {
+                  "x": "2024",
+                  "y": 240
+                }
+              ],
+              "annotate": [
+                {
+                  "index": 1,
+                  "text": "First win"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "e07_majority",
+          "narration": "In India, a party or alliance needs two hundred and seventy two of the five hundred and forty three seats to govern.",
+          "visual": {
+            "kind": "draw"
+          },
+          "host": "corner",
+          "expression": "thinking"
+        },
+        {
+          "id": "e08_how",
+          "narration": "Here's how a Prime Minister is chosen, step by step.",
+          "visual": {
+            "kind": "motion",
+            "component": "ProcessFlow",
+            "props": {
+              "title": "How India picks a PM",
+              "steps": [
+                "Voters elect 543 MPs",
+                "A party or alliance wins 272+",
+                "It names its leader",
+                "The President appoints the PM"
+              ]
+            }
+          }
+        },
+        {
+          "id": "e09_slogan",
+          "narration": "His campaigns leaned on a simple message: development for everyone.",
+          "visual": {
+            "kind": "motion",
+            "component": "QuoteCard",
+            "props": {
+              "quote": "Sabka Saath, Sabka Vikas.",
+              "author": "BJP campaign slogan",
+              "role": "Together with all, development for all",
+              "image": "asset:modi"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Why he divides opinion",
+      "scenes": [
+        {
+          "id": "e10_split",
+          "narration": "Supporters credit him with new infrastructure and a boom in digital payments. Critics raise concerns about press freedom and religious tensions.",
+          "visual": {
+            "kind": "motion",
+            "component": "SplitCompare",
+            "props": {
+              "title": "Two views",
+              "left": {
+                "label": "Supporters",
+                "text": "Roads, railways and digital payments grew fast"
+              },
+              "right": {
+                "label": "Critics",
+                "text": "Concerns over press freedom and religious polarisation"
+              }
+            }
+          },
+          "host": "corner",
+          "expression": "skeptical"
+        },
+        {
+          "id": "e11_parliament",
+          "narration": "And every five years, it's settled in the same place: Parliament, in New Delhi.",
+          "visual": {
+            "kind": "motion",
+            "component": "PhotoAnnotate",
+            "props": {
+              "image": "asset:parliament",
+              "marks": [
+                {
+                  "type": "circle",
+                  "x": 0.5,
+                  "y": 0.45,
+                  "r": 0.12,
+                  "label": "Parliament House",
+                  "at": 0.25
+                }
+              ],
+              "zoomTo": {
+                "x": 0.5,
+                "y": 0.45,
+                "scale": 1.25
+              }
+            }
+          },
+          "transition": "zoom"
+        },
+        {
+          "id": "e12_next",
+          "narration": "So, what comes next? That's for India's voters to decide. Subscribe, and I'll explain the next big story.",
+          "visual": {
+            "kind": "motion",
+            "component": "ChapterCard",
+            "props": {
+              "title": "What comes next?",
+              "subtitle": "Subscribe for more explainers"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

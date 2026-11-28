@@ -1,0 +1,16 @@
+{
+  "description": "Edit your own talking-head footage: auto transcript with smart correction, silence and filler cuts, face-following reframe, punch-ins on key words, giant words behind you, B-roll and graphics cutaways. Default 9:16 for Reels/Shorts/TikTok; use --format 16:9 for YouTube.",
+  "format": "9:16",
+  "host": "none",
+  "theme": {"bg": "#0a0a0a", "fg": "#ffffff", "accent": "#facc15", "muted": "#a3a3a3", "danger": "#ef4444", "paper": "#fafaf9", "ink": "#1c1917", "fontHeading": "Anton", "fontBody": "Inter", "fontMono": "SpaceMono"},
+  "look": "none",
+  "photo_sources": ["pexels", "openverse", "wikimedia"],
+  "captions": {"mode": "karaoke", "size": 64},
+  "transitions": {"default": "cut", "section": "cut"},
+  "auto_sfx": true,
+  "progress_bar": false,
+  "chapter_titles": false,
+  "music": {"default_mood": "none", "volume": 0.12},
+  "ambience": "none",
+  "wpm": 160
+}

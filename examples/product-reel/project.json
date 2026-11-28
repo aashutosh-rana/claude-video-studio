@@ -1,0 +1,15 @@
+{
+  "topic": "Brewly: a fictional coffee-ordering app (product reel showcase)",
+  "style": "product",
+  "format": "9:16",
+  "host": "none",
+  "voice": "none",
+  "language": "hi",
+  "brand": {
+    "logo": "brand/logo.png",
+    "accent": "#f97316",
+    "watermark": "top-right",
+    "name": "Brewly"
+  },
+  "music": null
+}

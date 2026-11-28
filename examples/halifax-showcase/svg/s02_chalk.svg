@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <path d="M200,260 C420,300 560,420 700,470 C820,512 980,520 1100,560" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <path d="M200,640 C420,660 560,700 700,690 C820,680 980,700 1100,760" fill="none" stroke="#ffffff" stroke-width="6"/>
+  <text x="300" y="460" fill="#ffffff" font-size="44" font-family="Helvetica">THE NARROWS</text>
+  <path d="M1080,520 L800,560" fill="none" stroke="#f59e0b" stroke-width="8"/>
+  <polygon points="790,562 830,540 826,580" fill="#f59e0b"/>
+  <text x="900" y="500" fill="#f59e0b" font-size="40" font-family="Helvetica">IMO</text>
+  <path d="M260,560 L620,590" fill="none" stroke="#38bdf8" stroke-width="8"/>
+  <polygon points="632,592 594,570 596,612" fill="#38bdf8"/>
+  <text x="300" y="620" fill="#38bdf8" font-size="40" font-family="Helvetica">MONT-BLANC</text>
+  <circle cx="720" cy="575" r="60" fill="none" stroke="#ef4444" stroke-width="8"/>
+  <text x="650" y="700" fill="#ef4444" font-size="44" font-family="Helvetica">8:45 AM</text>
+</svg>

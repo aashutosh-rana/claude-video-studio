@@ -1,0 +1,17 @@
+{
+  "description": "Punchy product promo or app ad: phone mock-ups, glass stats, checklists, logo reveal and branded outro. Works with voice-over or music only. Default 9:16 for Reels, Shorts and TikTok (15-60 s).",
+  "format": "9:16",
+  "host": "none",
+  "voice": {"voice": "Puck", "style": "bright, confident, friendly product voice; quick pace"},
+  "theme": {"bg": "#0b1020", "fg": "#ffffff", "accent": "#f97316", "muted": "#cbd5e1", "danger": "#ef4444", "paper": "#fff7ed", "ink": "#1c1917", "fontHeading": "ArchivoBlack", "fontBody": "Inter", "fontMono": "SpaceMono"},
+  "look": "none",
+  "photo_sources": ["pexels", "openverse", "wikimedia"],
+  "captions": {"mode": "box", "size": 56},
+  "transitions": {"default": "whip", "section": "zoom"},
+  "auto_sfx": true,
+  "progress_bar": false,
+  "chapter_titles": false,
+  "music": {"default_mood": "wonder", "volume": 0.45},
+  "ambience": "none",
+  "wpm": 165
+}

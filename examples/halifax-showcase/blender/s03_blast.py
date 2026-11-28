@@ -1,0 +1,13 @@
+yb.water(900, 0.0)
+yb.box("dartmouth", (0, 230, 2), (900, 260, 6), "#5d6b4a")
+yb.box("halifax", (0, -230, 2), (900, 260, 6), "#5d6b4a")
+for i in range(14):
+    yb.building(f"h{i}", (-320 + i * 48, -150, 5), floors=2 + i % 3, w=22, d=16, color="#bfae92")
+    yb.building(f"d{i}", (-300 + i * 46, 150, 5), floors=1 + i % 2, w=20, d=14, color="#b5a58b")
+mont = yb.ship("MontBlanc", (-20, -20, 0), 100, "#2f2f2f")
+imo = yb.ship("Imo", (60, 30, 0), 110, "#5a2e2e")
+yb.sun(3.0)
+cam, target = yb.camera((380, -420, 150), (0, 0, 20))
+yb.orbit(cam, (0, 0, 20), radius=520, height=170, start_deg=-52, end_deg=-38)
+yb.explosion((-20, -20, 10), start=12, radius=150, debris=80)
+yb.vanish(mont, 13)

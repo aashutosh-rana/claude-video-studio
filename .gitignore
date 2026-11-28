@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.cache/
+projects/
+demo/
+remotion/node_modules/
+remotion/out/
+*.part
+*.part.*
+review_sheet.jpg

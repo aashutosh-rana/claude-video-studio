@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4f2e"/>
+      <stop offset="1" stop-color="#4e301a"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="905" width="1920" height="34" fill="#8f5f38"/>
+  <rect x="0" y="935" width="1920" height="145" fill="url(#wood)"/>
+  <path d="M0,960 L1920,960 M0,1010 L1920,1010" stroke="#3d2513" stroke-width="3" opacity="0.5"/>
+  <g transform="translate(1480,700)">
+    <rect x="-90" y="195" width="180" height="16" rx="6" fill="#2a2a2a"/>
+    <path d="M0,195 L0,90 L60,40" stroke="#2a2a2a" stroke-width="12" fill="none"/>
+    <path d="M20,0 L140,40 L110,120 L-10,70 Z" fill="#1f5e3b" stroke="#123a24" stroke-width="5"/>
+    <path d="M-10,70 L110,120 L130,260 L-150,230 Z" fill="#ffd98a" opacity="0.18"/>
+  </g>
+  <g transform="translate(1110,812)">
+    <rect width="230" height="34" fill="#7b1e2b"/><rect x="14" y="-30" width="200" height="30" fill="#2f4858"/><rect x="-6" y="-58" width="220" height="28" fill="#a37b45"/>
+  </g>
+  <g transform="translate(1760,812)">
+    <circle cy="-40" r="58" fill="#3d6b8c" stroke="#2a1a10" stroke-width="6"/>
+    <path d="M-40,-70 C-10,-60 0,-30 -30,-10 M20,-90 C40,-60 10,-40 40,-20" stroke="#5f9c58" stroke-width="12" fill="none"/>
+    <rect x="-8" y="18" width="16" height="70" fill="#5a3d28"/><rect x="-50" y="84" width="100" height="16" fill="#5a3d28"/>
+  </g>
+</svg>

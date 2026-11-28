@@ -1,0 +1,21 @@
+{
+  "title": "Brewly: your coffee, before you arrive",
+  "description": "Brewly is a fictional coffee-ordering app used to demo the product style. Order ahead, skip the queue.",
+  "tags": ["product video", "app promo", "reel"],
+  "vocabulary": ["Brewly"],
+  "thumbnail": {"text": "Skip the queue", "highlight": ["queue"], "host": false},
+  "sections": [
+    {
+      "heading": "Brewly",
+      "mood": "wonder",
+      "scenes": [
+        {"id": "p01_logo", "duration": 2.5, "caption": "", "visual": {"kind": "motion", "component": "LogoReveal", "props": {"logo": "brand/logo.png", "name": "Brewly", "tagline": "Coffee, before you arrive"}}},
+        {"id": "p02_footage", "duration": 4.0, "caption": "सुबह की लंबी लाइन? अब नहीं।", "visual": {"kind": "video", "path": "media/footage.mp4", "fit": "cover", "audio": "mix", "volume": 0.3}, "punch": [{"at": 2.0, "scale": 1.15, "hold": 1.2}]},
+        {"id": "p03_phone", "duration": 4.0, "caption": "Order in two taps", "visual": {"kind": "motion", "component": "PhoneMock", "props": {"screen": "brand/logo.png", "title": "Order in two taps"}}},
+        {"id": "p04_check", "duration": 4.0, "caption": "", "visual": {"kind": "motion", "component": "Checklist", "props": {"title": "Why Brewly", "items": ["Order ahead", "Skip the queue", "Pay in-app", "Earn free coffee"]}}},
+        {"id": "p05_stat", "duration": 3.5, "caption": "Average time saved per order", "visual": {"kind": "motion", "component": "GlassStat", "props": {"value": 7, "suffix": " min", "label": "Time saved per order (demo data)"}}},
+        {"id": "p06_outro", "duration": 3.5, "caption": "", "visual": {"kind": "motion", "component": "BrandOutro", "props": {"logo": "brand/logo.png", "name": "Brewly", "tagline": "Skip the queue.", "cta": "Download free", "url": "brewly.example"}}, "transition": "flash"}
+      ]
+    }
+  ]
+}

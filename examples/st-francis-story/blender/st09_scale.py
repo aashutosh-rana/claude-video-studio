@@ -1,0 +1,6 @@
+cam, target = yb.camera((0, -150, 40), (0, 0, 30))
+yb.ground(800, "#4a4a4a")
+objs, width = yb.scale_compare([("Person", 1.75), ("20-storey building", 60), ("Dam wall (approx.)", 60)], spacing=1.8)
+center, dist = yb.fit_camera(cam, target, objs, margin=1.35, elevation=0.12)
+yb.dolly(cam, tuple(cam.location), (center.x, center.y - dist * 0.85, center.z + dist * 0.1))
+yb.sun(2.5)

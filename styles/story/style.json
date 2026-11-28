@@ -1,0 +1,16 @@
+{
+  "description": "Moody cinematic storytelling with no host on screen: slow photo moves, parallax, film looks, silence drops and tension music. Best for mysteries, unsolved cases and narrative history (20-40 min).",
+  "host": "none",
+  "voice": {"voice": "Charon", "style": "low, intimate storyteller; slow and suspenseful, leaving space between sentences"},
+  "theme": {"bg": "#0b0b0f", "fg": "#f5f5f4", "accent": "#e11d48", "muted": "#a8a29e", "danger": "#e11d48", "paper": "#e7dfcf", "ink": "#1c1917", "fontHeading": "PlayfairDisplay", "fontBody": "Lora", "fontMono": "SpecialElite"},
+  "look": "noir",
+  "photo_sources": ["wikimedia", "openverse", "pexels"],
+  "captions": {"mode": "box", "size": 54},
+  "transitions": {"default": "fade", "section": "black"},
+  "auto_sfx": true,
+  "progress_bar": false,
+  "chapter_titles": true,
+  "music": {"default_mood": "tension", "volume": 0.22},
+  "ambience": "wind",
+  "wpm": 140
+}

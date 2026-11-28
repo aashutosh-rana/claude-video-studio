@@ -1,0 +1,989 @@
+{
+  "KineticText": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "lines": [
+        "Two ships.",
+        "One mistake.",
+        "A city erased."
+      ],
+      "emphasis": [
+        "mistake."
+      ]
+    }
+  },
+  "StatCounter": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "value": 1963,
+      "label": "People killed",
+      "sublabel": "Halifax, 6 December 1917",
+      "icon": "people"
+    }
+  },
+  "QuoteCard": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "quote": "The whole harbour seemed to lift into the air.",
+      "author": "Survivor",
+      "role": "Halifax, 1917"
+    }
+  },
+  "ChapterCard": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "number": 2,
+      "title": "The collision",
+      "subtitle": "8:45 AM, The Narrows"
+    }
+  },
+  "LessonPlaque": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "lesson": "Ships carrying explosives must fly a warning flag and never enter a busy harbour unescorted.",
+      "year": "1917"
+    }
+  },
+  "MapScene": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "from": {
+        "center": [
+          -40,
+          40
+        ],
+        "spanKm": 9000
+      },
+      "view": {
+        "center": [
+          -63.58,
+          44.66
+        ],
+        "spanKm": 60
+      },
+      "points": [
+        {
+          "lon": -63.58,
+          "lat": 44.66,
+          "label": "Halifax",
+          "at": 0.4,
+          "pulse": true
+        }
+      ],
+      "rings": [
+        {
+          "lon": -63.6,
+          "lat": 44.67,
+          "radiusKm": 2.6,
+          "label": "Total destruction",
+          "start": 0.55,
+          "end": 0.8
+        }
+      ],
+      "title": "Halifax Harbour"
+    }
+  },
+  "GlobeZoom": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "target": [
+        -63.58,
+        44.66
+      ],
+      "label": "Halifax",
+      "endSpanKm": 400
+    }
+  },
+  "Headline": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "paper": "The Daily Record",
+      "date": "Friday, 7 December 1917",
+      "headline": "City in ruins",
+      "subhead": "Thousands feared dead after harbour blast"
+    }
+  },
+  "DocumentReveal": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Inquiry findings",
+      "date": "1918",
+      "lines": [
+        "The vessel entered without a warning flag.",
+        "Both pilots misjudged the passage.",
+        "No escort was provided."
+      ],
+      "highlight": [
+        0
+      ],
+      "stamp": "NEGLIGENCE"
+    }
+  },
+  "WarningLedger": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "entries": [
+        {
+          "date": "1915",
+          "text": "Harbour rules called unsafe"
+        },
+        {
+          "date": "1916",
+          "text": "Request for escorts"
+        }
+      ]
+    }
+  },
+  "CaseFile": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "items": [
+        {
+          "caption": "The ship",
+          "note": "Mont-Blanc"
+        },
+        {
+          "caption": "The pilot",
+          "note": "?"
+        },
+        {
+          "caption": "The cargo",
+          "note": "2,925 t"
+        }
+      ],
+      "connections": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  },
+  "VerdictCard": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "subject": "Halifax Explosion",
+      "rows": [
+        {
+          "label": "Cause",
+          "value": "Collision in the Narrows"
+        },
+        {
+          "label": "Lives lost",
+          "value": "~1,950"
+        }
+      ],
+      "score": {
+        "label": "Preventability",
+        "value": 9,
+        "max": 10
+      }
+    }
+  },
+  "BarChart": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Largest accidental explosions",
+      "unit": " kt",
+      "bars": [
+        {
+          "label": "Halifax",
+          "value": 2.9
+        },
+        {
+          "label": "Beirut",
+          "value": 1.1
+        },
+        {
+          "label": "Texas City",
+          "value": 3.2
+        }
+      ],
+      "highlight": 0
+    }
+  },
+  "LineChart": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Harbour traffic",
+      "points": [
+        {
+          "x": "1914",
+          "y": 2
+        },
+        {
+          "x": "1915",
+          "y": 5
+        },
+        {
+          "x": "1916",
+          "y": 9
+        },
+        {
+          "x": "1917",
+          "y": 17
+        }
+      ]
+    }
+  },
+  "PieChart": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Cargo",
+      "slices": [
+        {
+          "label": "Picric acid",
+          "value": 2366
+        },
+        {
+          "label": "TNT",
+          "value": 250
+        },
+        {
+          "label": "Benzol",
+          "value": 246
+        }
+      ]
+    }
+  },
+  "Timeline": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "6 December 1917",
+      "events": [
+        {
+          "date": "7:30",
+          "label": "Mont-Blanc waits"
+        },
+        {
+          "date": "8:45",
+          "label": "Collision"
+        },
+        {
+          "date": "9:04",
+          "label": "Explosion"
+        }
+      ],
+      "highlight": 2
+    }
+  },
+  "ProcessFlow": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Chain of failure",
+      "steps": [
+        "Wrong side of channel",
+        "Late signals",
+        "Collision",
+        "Fire"
+      ],
+      "failAt": 2
+    }
+  },
+  "DrawSVG": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"460\" y=\"300\" width=\"1000\" height=\"420\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"8\"/><line x1=\"460\" y1=\"510\" x2=\"1460\" y2=\"510\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"960\" cy=\"510\" r=\"120\" fill=\"#ef4444\"/><text x=\"960\" y=\"250\" fill=\"#fff\" font-size=\"64\" text-anchor=\"middle\" font-family=\"Helvetica\">LOAD PATH</text></svg>"
+    }
+  },
+  "ChalkBoard": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1920 1080\"><rect x=\"460\" y=\"300\" width=\"1000\" height=\"420\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"8\"/><line x1=\"460\" y1=\"510\" x2=\"1460\" y2=\"510\" stroke=\"#fff\" stroke-width=\"6\"/><circle cx=\"960\" cy=\"510\" r=\"120\" fill=\"#ef4444\"/><text x=\"960\" y=\"250\" fill=\"#fff\" font-size=\"64\" text-anchor=\"middle\" font-family=\"Helvetica\">LOAD PATH</text></svg>",
+      "title": "Why it exploded"
+    }
+  },
+  "BlueprintReveal": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "image": "sample.jpg",
+      "annotations": [
+        {
+          "points": [
+            [
+              0.3,
+              0.7
+            ],
+            [
+              0.5,
+              0.4
+            ]
+          ],
+          "label": "Blast cloud"
+        }
+      ],
+      "stress": [
+        [
+          0.2,
+          0.8
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8,
+          0.8
+        ]
+      ],
+      "crack": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "PhotoAnnotate": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "image": "sample.jpg",
+      "marks": [
+        {
+          "type": "circle",
+          "x": 0.5,
+          "y": 0.4,
+          "label": "Ground zero"
+        }
+      ]
+    }
+  },
+  "SplitCompare": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Design vs reality",
+      "left": {
+        "label": "Design",
+        "text": "One continuous rod"
+      },
+      "right": {
+        "label": "As built",
+        "text": "Two separate rods"
+      },
+      "diverge": {
+        "at": 0.6,
+        "text": "Load doubled here"
+      }
+    }
+  },
+  "LastNormalMoment": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "image": "sample.jpg",
+      "time": "8:45 AM",
+      "remaining": "19 minutes left",
+      "place": "Halifax"
+    }
+  },
+  "Parallax": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "image": "sample.jpg",
+      "foreground": "sample.jpg"
+    }
+  },
+  "ForceDiagram": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Walkway hanger load",
+      "nodes": {
+        "a": [
+          0.2,
+          0.75
+        ],
+        "b": [
+          0.5,
+          0.75
+        ],
+        "c": [
+          0.8,
+          0.75
+        ],
+        "d": [
+          0.35,
+          0.35
+        ],
+        "e": [
+          0.65,
+          0.35
+        ]
+      },
+      "members": [
+        {
+          "a": "a",
+          "b": "b",
+          "stress": 0.6
+        },
+        {
+          "a": "b",
+          "b": "c",
+          "stress": 0.6
+        },
+        {
+          "a": "a",
+          "b": "d",
+          "stress": -0.7
+        },
+        {
+          "a": "d",
+          "b": "e",
+          "stress": -0.9,
+          "label": "Max compression"
+        },
+        {
+          "a": "e",
+          "b": "c",
+          "stress": -0.7
+        },
+        {
+          "a": "d",
+          "b": "b",
+          "stress": 0.3
+        },
+        {
+          "a": "b",
+          "b": "e",
+          "stress": 0.3
+        }
+      ],
+      "loads": [
+        {
+          "node": "b",
+          "dx": 0,
+          "dy": 1,
+          "magnitude": "180 kN"
+        }
+      ],
+      "supports": [
+        {
+          "node": "a",
+          "type": "pin"
+        },
+        {
+          "node": "c",
+          "type": "roller"
+        }
+      ],
+      "failAt": 3
+    }
+  },
+  "BlastWave": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "metersPerPixel": 4,
+      "energyKtTNT": 2.9,
+      "realSeconds": 3,
+      "zones": [
+        {
+          "radiusM": 800,
+          "label": "Total destruction"
+        }
+      ]
+    }
+  },
+  "FloodFront": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "path": [
+        [
+          0.1,
+          0.3
+        ],
+        [
+          0.4,
+          0.5
+        ],
+        [
+          0.7,
+          0.45
+        ],
+        [
+          0.9,
+          0.7
+        ]
+      ],
+      "depthM": 60,
+      "lengthKm": 20,
+      "realMinutes": 20,
+      "label": "Flood front"
+    }
+  },
+  "ScaleIt": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "How tall was the blast cloud?",
+      "subject": {
+        "name": "Blast cloud",
+        "height": 3600,
+        "shape": "cloud",
+        "width": 1500
+      },
+      "compare": [
+        "Empire State Building",
+        "Eiffel Tower"
+      ]
+    }
+  },
+  "Receipt": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "The cost of Halifax",
+      "subtitle": "6 December 1917",
+      "items": [
+        {
+          "label": "Lives lost",
+          "value": "~1,950"
+        },
+        {
+          "label": "Injured",
+          "value": "~9,000"
+        },
+        {
+          "label": "Homeless",
+          "value": "~25,000"
+        },
+        {
+          "label": "Damage (1917 CAD)",
+          "value": "$35M"
+        }
+      ],
+      "total": {
+        "label": "Warnings heeded",
+        "value": "0"
+      },
+      "footer": "THANK YOU FOR NOTHING"
+    }
+  },
+  "TierList": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Most preventable disasters",
+      "tiers": [
+        {
+          "label": "S",
+          "items": [
+            "Hyatt"
+          ]
+        },
+        {
+          "label": "A",
+          "items": [
+            "Sampoong",
+            "Teton"
+          ]
+        },
+        {
+          "label": "B",
+          "items": [
+            "Vajont"
+          ]
+        },
+        {
+          "label": "C",
+          "items": [
+            "Banqiao"
+          ]
+        }
+      ],
+      "highlight": {
+        "item": "Halifax",
+        "tier": 0
+      }
+    }
+  },
+  "Messages": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "variant": "telegram",
+      "title": "8:45 AM",
+      "messages": [
+        {
+          "from": "Vince Coleman",
+          "time": "8:58",
+          "text": "Hold up the train. Ammunition ship afire in harbor. Guess this will be my last message. Good-bye boys."
+        }
+      ]
+    }
+  },
+  "BeforeAfter": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "before": "sample.jpg",
+      "after": "sample.jpg"
+    }
+  },
+  "SelectResize": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "value": "2.9 kt",
+      "label": "Yield of the Halifax blast"
+    }
+  },
+  "DotReveal": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "image": "sample.jpg"
+    }
+  },
+  "Tunnel": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "image": "sample.jpg"
+    }
+  },
+  "MagazineCover": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "masthead": "PROFILE",
+      "image": "sample.jpg",
+      "headline": "The keeper of the light",
+      "coverlines": [
+        "Inside the harbour",
+        "100 years later"
+      ],
+      "issue": "No. 42"
+    }
+  },
+  "HeadlineMontage": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "word": "Halifax",
+      "pages": [
+        {
+          "paper": "The Daily Record",
+          "date": "7 Dec 1917",
+          "headline": "Halifax in ruins"
+        },
+        {
+          "paper": "Evening Courier",
+          "date": "7 Dec 1917",
+          "headline": "Halifax burns"
+        },
+        {
+          "paper": "The Morning Post",
+          "date": "8 Dec 1917",
+          "headline": "Help for Halifax"
+        }
+      ]
+    }
+  },
+  "Checklist": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "What went wrong",
+      "items": [
+        "No warning flag",
+        "Wrong side of channel",
+        "No escort",
+        "Crowds at the shore"
+      ]
+    }
+  },
+  "GlassStat": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "value": 2.9,
+      "decimals": 1,
+      "suffix": " kt",
+      "label": "Blast yield (TNT equivalent)"
+    }
+  },
+  "HighlightText": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "The ship entered the harbour without flying the red flag that warned of explosives.",
+      "highlight": "without flying the red flag",
+      "source": "Inquiry report, 1918"
+    }
+  },
+  "KeyPhrase": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "Reading is not [remembering]"
+    }
+  },
+  "PaperNote": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Notes",
+      "lines": [
+        "Collision at 8:45",
+        "Fire on deck",
+        "Explosion at 9:04"
+      ],
+      "circle": 2,
+      "tick": [
+        0,
+        1
+      ],
+      "sticky": "19 minutes!",
+      "label": "Key fact"
+    }
+  },
+  "Quiz": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "question": "What cargo made the blast so big?",
+      "options": [
+        "Coal",
+        "Picric acid",
+        "Timber",
+        "Grain"
+      ],
+      "answer": 1
+    }
+  },
+  "Versus": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "left": "Design",
+      "right": "As built",
+      "symbol": "≠"
+    }
+  },
+  "ScoreRing": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "value": 9,
+      "max": 10,
+      "label": "Preventability"
+    }
+  },
+  "Leaderboard": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "title": "Biggest blasts",
+      "rows": [
+        {
+          "name": "Texas City",
+          "before": 3200
+        },
+        {
+          "name": "Halifax",
+          "before": 2900,
+          "after": 3400
+        },
+        {
+          "name": "Beirut",
+          "before": 1100
+        }
+      ],
+      "highlight": "Halifax",
+      "unit": " t"
+    }
+  },
+  "StatRoll": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "value": "1,782",
+      "label": "Lives lost"
+    }
+  },
+  "BigEmoji": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "emoji": "🤯",
+      "text": "In 19 minutes"
+    }
+  },
+  "LogoReveal": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "logo": "sample.jpg",
+      "name": "Your Brand",
+      "tagline": "Made with Claude"
+    }
+  },
+  "BrandOutro": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "name": "Your Product",
+      "tagline": "The one-line promise",
+      "cta": "Download now",
+      "url": "example.com"
+    }
+  },
+  "PhoneMock": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "screen": "sample.jpg",
+      "title": "Your app",
+      "caption": "Show any screen or screenshot",
+      "scroll": true
+    }
+  },
+  "FilmFinish": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "leakAt": 0.5
+    }
+  },
+  "TrailerTitle": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "Nineteen minutes"
+    }
+  },
+  "BackdropWord": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "word": "Negligence"
+    }
+  },
+  "HugeStrike": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "word": "Safe"
+    }
+  },
+  "CrayonWrite": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "word": "Why?"
+    }
+  },
+  "LedSign": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "Danger"
+    }
+  },
+  "FlipClock": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "values": [
+        "3",
+        "2",
+        "1"
+      ],
+      "label": "Seconds left"
+    }
+  },
+  "TapeLabel": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "Declared safe"
+    }
+  },
+  "Stamp": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "Rejected"
+    }
+  },
+  "FailureClock": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "label": "Until the explosion",
+      "start": "00:19:00"
+    }
+  },
+  "LowerThird": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "name": "Vince Coleman",
+      "role": "Train dispatcher"
+    }
+  },
+  "LocationStamp": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "lines": [
+        "6 DECEMBER 1917",
+        "HALIFAX, NOVA SCOTIA"
+      ]
+    }
+  },
+  "ChapterTitle": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "number": 3,
+      "title": "The collision"
+    }
+  },
+  "FactPop": {
+    "width": 1920,
+    "height": 1080,
+    "example": {
+      "text": "The blast was the largest man-made explosion before the atomic bomb.",
+      "source": "Halifax Explosion Memorial"
+    }
+  },
+  "Thumbnail": {
+    "width": 1280,
+    "height": 720,
+    "example": {
+      "image": "sample.jpg",
+      "text": "The day Halifax was erased",
+      "highlight": [
+        "Halifax"
+      ]
+    }
+  }
+}

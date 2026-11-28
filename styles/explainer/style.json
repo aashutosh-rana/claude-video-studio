@@ -1,0 +1,17 @@
+{
+  "description": "Fast, bright explainer for people, countries, companies and big ideas: kinetic text, maps, timelines, counters, charts, quotes. The Professor pops in from the corner. Best for biographies and 'explained' videos (8-20 min).",
+  "host": "professor",
+  "host_defaults": {"first": "full", "last": "full", "default": "corner", "first_fx": ["wave_in"], "last_fx": ["wave_out"]},
+  "voice": {"voice": "Puck", "style": "upbeat, curious and clear explainer voice; energetic but not shouty; conversational pace"},
+  "theme": {"bg": "#111827", "fg": "#ffffff", "accent": "#22d3ee", "muted": "#9ca3af", "danger": "#f43f5e", "paper": "#f5f5f4", "ink": "#1c1917", "fontHeading": "BebasNeue", "fontBody": "Inter", "fontMono": "CourierPrime"},
+  "look": "none",
+  "photo_sources": ["wikimedia", "pexels", "openverse"],
+  "captions": {"mode": "karaoke", "size": 62},
+  "transitions": {"default": "whip", "section": "zoom"},
+  "auto_sfx": true,
+  "progress_bar": true,
+  "chapter_titles": true,
+  "music": {"default_mood": "wonder", "volume": 0.18},
+  "ambience": "none",
+  "wpm": 160
+}

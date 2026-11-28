@@ -1,0 +1,599 @@
+{
+  "title": "Two Ships, One Mistake: The Day Halifax Was Erased",
+  "description": "On 6 December 1917, two ships collided in the narrowest part of Halifax Harbour. Nineteen minutes later, the largest man-made explosion before the atomic bomb tore the city apart. This short showcase walks through what happened, why, and what changed afterwards.\n\nSubscribe for more stories of engineering disasters and the lessons they left behind.",
+  "tags": [
+    "Halifax Explosion",
+    "1917",
+    "Mont-Blanc",
+    "engineering disasters",
+    "history documentary"
+  ],
+  "thumbnail": {
+    "text": "The day Halifax was erased",
+    "asset": "harbour_after",
+    "highlight": [
+      "Halifax"
+    ],
+    "expression": "shocked",
+    "badge": "1917"
+  },
+  "assets": {
+    "harbour_before": {
+      "file": "File:Halifax, Nova Scotia, looking north from a grain elevator towards Acadia Sugar Refinery, ca. 1900.jpg"
+    },
+    "harbour_after": {
+      "file": "File:Halifax after the Halifax Explosion, looking toward the Dartmouth side of the harbour, 1917.jpg"
+    },
+    "harbour_view": {
+      "file": "File:Halifax Explosion - harbour view - restored.jpg"
+    },
+    "montblanc": {
+      "file": "File:SS Mont Blanc, in 1899.png"
+    },
+    "imo": {
+      "file": "File:Collision of this vessel, the SS Imo, with the SS Mont Blanc 1917.jpg"
+    },
+    "newspaper": {
+      "file": "File:19171208 Halifax explosion with map - The Boston Daily Globe.jpg"
+    }
+  },
+  "sections": [
+    {
+      "heading": "The Last Morning",
+      "mood": "tension",
+      "scenes": [
+        {
+          "id": "s01_globe",
+          "narration": "December the sixth, nineteen seventeen. A cold, clear morning in one of the busiest wartime harbours on Earth.",
+          "visual": {
+            "kind": "motion",
+            "component": "GlobeZoom",
+            "props": {
+              "target": [
+                -63.58,
+                44.66
+              ],
+              "label": "Halifax",
+              "endSpanKm": 500
+            }
+          },
+          "overlays": [
+            {
+              "component": "LocationStamp",
+              "props": {
+                "lines": [
+                  "6 DECEMBER 1917",
+                  "HALIFAX, NOVA SCOTIA"
+                ],
+                "start": 2.0
+              }
+            }
+          ]
+        },
+        {
+          "id": "s01_harbour",
+          "narration": "I'm the Professor, and I've studied a great many disasters. But what happened here, in nineteen minutes, still astonishes me.",
+          "visual": {
+            "kind": "photo",
+            "asset": "harbour_before"
+          },
+          "look": "archive",
+          "overlays": [
+            {
+              "component": "FailureClock",
+              "props": {
+                "label": "Until the explosion",
+                "start": "00:19:00",
+                "rate": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "s01_hook",
+          "narration": "Two ships. One mistake. And a city that would never be the same.",
+          "visual": {
+            "kind": "motion",
+            "component": "KineticText",
+            "props": {
+              "lines": [
+                "Two ships.",
+                "One mistake.",
+                "A city erased."
+              ],
+              "emphasis": [
+                "mistake.",
+                "erased."
+              ]
+            }
+          },
+          "host": "pop",
+          "expression": "shocked",
+          "transition": "flash",
+          "punch": [
+            {
+              "at": 1.6,
+              "scale": 1.2,
+              "hold": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The Collision",
+      "mood": "investigation",
+      "scenes": [
+        {
+          "id": "s02_map",
+          "narration": "The French freighter Mont-Blanc was heading into the harbour. The Norwegian ship Imo was heading out. Both were aiming for the same narrow channel.",
+          "visual": {
+            "kind": "motion",
+            "component": "MapScene",
+            "props": {
+              "view": {
+                "center": [
+                  -63.6,
+                  44.67
+                ],
+                "spanKm": 14
+              },
+              "from": {
+                "center": [
+                  -63.6,
+                  44.6
+                ],
+                "spanKm": 60
+              },
+              "title": "The Narrows",
+              "routes": [
+                {
+                  "coords": [
+                    [
+                      -63.56,
+                      44.6
+                    ],
+                    [
+                      -63.575,
+                      44.64
+                    ],
+                    [
+                      -63.592,
+                      44.668
+                    ]
+                  ],
+                  "label": "Mont-Blanc",
+                  "marker": "ship",
+                  "color": "#f59e0b",
+                  "start": 0.3,
+                  "end": 0.9
+                },
+                {
+                  "coords": [
+                    [
+                      -63.64,
+                      44.7
+                    ],
+                    [
+                      -63.615,
+                      44.685
+                    ],
+                    [
+                      -63.594,
+                      44.67
+                    ]
+                  ],
+                  "label": "Imo",
+                  "marker": "ship",
+                  "color": "#38bdf8",
+                  "start": 0.3,
+                  "end": 0.9
+                }
+              ],
+              "points": [
+                {
+                  "lon": -63.593,
+                  "lat": 44.669,
+                  "label": "Collision, 8:45 AM",
+                  "at": 0.92,
+                  "pulse": true
+                }
+              ]
+            }
+          },
+          "transition": "whip"
+        },
+        {
+          "id": "s02_cargo",
+          "narration": "And Mont-Blanc was no ordinary ship. Her holds were packed with nearly three thousand tonnes of wartime explosives.",
+          "visual": {
+            "kind": "motion",
+            "component": "PieChart",
+            "props": {
+              "title": "Mont-Blanc's cargo (tonnes)",
+              "slices": [
+                {
+                  "label": "Picric acid",
+                  "value": 2366
+                },
+                {
+                  "label": "TNT",
+                  "value": 250
+                },
+                {
+                  "label": "Benzol",
+                  "value": 246
+                },
+                {
+                  "label": "Guncotton",
+                  "value": 62
+                }
+              ]
+            }
+          },
+          "host": "corner",
+          "expression": "skeptical"
+        },
+        {
+          "id": "s02_chalk",
+          "narration": "Here's the problem. Each ship kept to the wrong side of the channel, and each expected the other to move.",
+          "visual": {
+            "kind": "chalk",
+            "title": "Who gives way?"
+          },
+          "host": "board",
+          "expression": "thinking"
+        },
+        {
+          "id": "s02_doc",
+          "narration": "The inquiry that followed was blunt. Signals were confused, speeds too high, and no one took charge.",
+          "visual": {
+            "kind": "motion",
+            "component": "DocumentReveal",
+            "props": {
+              "title": "Wreck commissioner's inquiry",
+              "kind": "FINDINGS",
+              "date": "1918",
+              "lines": [
+                "Both vessels failed to keep to the proper side.",
+                "Whistle signals were exchanged and misread.",
+                "No escort accompanied the explosives ship."
+              ],
+              "highlight": [
+                0,
+                2
+              ],
+              "stamp": "NEGLIGENCE"
+            }
+          },
+          "transition": "page",
+          "overlays": [
+            {
+              "component": "LowerThird",
+              "props": {
+                "name": "Wreck Commissioner's Inquiry",
+                "role": "Halifax, 1918"
+              }
+            },
+            {
+              "component": "Stamp",
+              "props": {
+                "text": "Ignored",
+                "x": 0.75,
+                "y": 0.3,
+                "at": 0.0
+              },
+              "at_word": "charge"
+            }
+          ]
+        },
+        {
+          "id": "s02_blueprint",
+          "narration": "Once the hulls touched, sparks lit the benzol on deck. The fire spread toward the explosives below.",
+          "visual": {
+            "kind": "motion",
+            "component": "BlueprintReveal",
+            "props": {
+              "image": "asset:montblanc",
+              "title": "Mont-Blanc",
+              "annotations": [
+                {
+                  "points": [
+                    [
+                      0.25,
+                      0.55
+                    ],
+                    [
+                      0.4,
+                      0.35
+                    ]
+                  ],
+                  "label": "Benzol drums"
+                },
+                {
+                  "points": [
+                    [
+                      0.55,
+                      0.7
+                    ],
+                    [
+                      0.7,
+                      0.45
+                    ]
+                  ],
+                  "label": "Explosives hold"
+                }
+              ],
+              "stress": [
+                [
+                  0.3,
+                  0.6
+                ],
+                [
+                  0.5,
+                  0.62
+                ],
+                [
+                  0.65,
+                  0.66
+                ]
+              ],
+              "crack": [
+                0.6,
+                0.62
+              ]
+            }
+          },
+          "transition": "blueprint"
+        }
+      ]
+    },
+    {
+      "heading": "Nine Oh Four",
+      "mood": "tension",
+      "ambience": "sea",
+      "scenes": [
+        {
+          "id": "s03_last",
+          "narration": "Crowds gathered at the waterfront to watch the burning ship. Almost nobody knew what was aboard.",
+          "visual": {
+            "kind": "motion",
+            "component": "LastNormalMoment",
+            "props": {
+              "image": "asset:harbour_view",
+              "time": "9:04 AM",
+              "remaining": "Seconds left",
+              "place": "The waterfront"
+            }
+          }
+        },
+        {
+          "id": "s03_blast",
+          "narration": "At four minutes past nine, Mont-Blanc exploded.",
+          "visual": {
+            "kind": "blender",
+            "samples": 16
+          },
+          "host": "none",
+          "silence_before": true,
+          "transition": "flash",
+          "sfx": [
+            {
+              "type": "boom",
+              "at_word": "exploded"
+            }
+          ]
+        },
+        {
+          "id": "s03_wave",
+          "narration": "A shock wave tore outward faster than the speed of sound, flattening the district of Richmond.",
+          "visual": {
+            "kind": "motion",
+            "component": "BlastWave",
+            "props": {
+              "image": "asset:harbour_after",
+              "metersPerPixel": 2.2,
+              "energyKtTNT": 2.9,
+              "realSeconds": 2.5,
+              "zones": [
+                {
+                  "radiusM": 800,
+                  "label": "Total destruction"
+                },
+                {
+                  "radiusM": 1600,
+                  "label": "Severe damage"
+                }
+              ]
+            }
+          },
+          "look": "alert"
+        },
+        {
+          "id": "s03_toll",
+          "narration": "Around two thousand people died. Some nine thousand more were injured.",
+          "visual": {
+            "kind": "motion",
+            "component": "StatCounter",
+            "props": {
+              "value": 1782,
+              "label": "Confirmed dead",
+              "sublabel": "Plus around 9,000 injured",
+              "icon": "people"
+            }
+          },
+          "expression": "sad"
+        }
+      ]
+    },
+    {
+      "heading": "The Aftermath",
+      "mood": "sorrow",
+      "scenes": [
+        {
+          "id": "s04_ruins",
+          "narration": "Across the harbour, the Imo lay wrecked on the Dartmouth shore. Then, that night, a blizzard arrived.",
+          "visual": {
+            "kind": "parallax",
+            "asset": "imo",
+            "motion": "push"
+          },
+          "look": "archive",
+          "transition": "burn"
+        },
+        {
+          "id": "s04_case",
+          "narration": "So let's look at the evidence: the ships, the cargo, and the harbour rules that allowed it.",
+          "visual": {
+            "kind": "motion",
+            "component": "CaseFile",
+            "props": {
+              "title": "Case file: Halifax 1917",
+              "items": [
+                {
+                  "image": "asset:montblanc",
+                  "caption": "Mont-Blanc"
+                },
+                {
+                  "image": "asset:imo",
+                  "caption": "Imo"
+                },
+                {
+                  "caption": "The cargo",
+                  "note": "2,925 tonnes"
+                },
+                {
+                  "caption": "The rules",
+                  "note": "No escort"
+                }
+              ],
+              "connections": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ]
+            }
+          },
+          "host": "desk",
+          "prop": "magnifier"
+        },
+        {
+          "id": "s04_scale",
+          "narration": "The blast cloud rose more than three kilometres into the sky.",
+          "visual": {
+            "kind": "motion",
+            "component": "ScaleIt",
+            "props": {
+              "title": "How tall was the blast cloud?",
+              "subject": {
+                "name": "Blast cloud",
+                "height": 3600,
+                "shape": "cloud",
+                "width": 1600
+              },
+              "compare": [
+                "Eiffel Tower",
+                "Burj Khalifa"
+              ]
+            }
+          },
+          "transition": "zoom",
+          "overlays": [
+            {
+              "component": "FactPop",
+              "props": {
+                "text": "The largest man-made explosion before the atomic bomb.",
+                "source": "Nova Scotia Archives",
+                "start": 1.0,
+                "hold": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "The Verdict",
+      "mood": "resolve",
+      "scenes": [
+        {
+          "id": "s05_verdict",
+          "narration": "So, my verdict. A preventable chain of small mistakes, made in a harbour that had no rules for ships like this.",
+          "visual": {
+            "kind": "motion",
+            "component": "VerdictCard",
+            "props": {
+              "subject": "Halifax Explosion",
+              "rows": [
+                {
+                  "label": "Cause",
+                  "value": "Collision and fire in the Narrows"
+                },
+                {
+                  "label": "Warnings ignored",
+                  "value": "No escort, no flag, no plan"
+                },
+                {
+                  "label": "Lives lost",
+                  "value": "About 2,000"
+                },
+                {
+                  "label": "What changed",
+                  "value": "Strict rules for explosives shipping"
+                }
+              ],
+              "score": {
+                "label": "Preventability",
+                "value": 9,
+                "max": 10
+              }
+            }
+          },
+          "transition": "burn"
+        },
+        {
+          "id": "s05_lesson",
+          "narration": "Halifax rebuilt. And the world learned to respect what it ships. If you enjoyed this, subscribe. I'll see you in the next lecture.",
+          "visual": {
+            "kind": "motion",
+            "component": "LessonPlaque",
+            "props": {
+              "lesson": "Dangerous cargo must be declared, flagged and escorted.",
+              "year": "Since 1917",
+              "image": "asset:harbour_view"
+            }
+          },
+          "expression": "smile",
+          "overlays": [
+            {
+              "component": "BackdropWord",
+              "layer": "behind",
+              "props": {
+                "word": "Never again",
+                "outline": true,
+                "y": 0.2
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vocabulary": [
+    "Mont-Blanc",
+    "Imo",
+    "Halifax",
+    "benzol",
+    "Richmond",
+    "Dartmouth"
+  ]
+}
