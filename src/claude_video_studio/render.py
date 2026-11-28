@@ -300,6 +300,7 @@ class SceneLayers:
     handheld: float = 0.0
     visual_size: tuple[int, int] | None = None
     matte: Path | None = None
+    caption_y: str | None = None
     captions: list[tuple[float, float, Path]] = field(default_factory=list)
 
 
@@ -427,7 +428,7 @@ def compose_scene(layers: SceneLayers, out: Path, settings: Settings) -> None:
     for k, (start, end, png) in enumerate(layers.captions):
         inputs += ["-i", str(png)]
         graph.append(
-            f"[{last}][{idx}:v]overlay=x={lay.caption_cx}-w/2:y={lay.caption_y}:enable='between(t,{start:.3f},{end:.3f})'[c{k}]"
+            f"[{last}][{idx}:v]overlay=x={lay.caption_cx}-w/2:y={layers.caption_y or lay.caption_y}:enable='between(t,{start:.3f},{end:.3f})'[c{k}]"
         )
         last = f"c{k}"
         idx += 1

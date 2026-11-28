@@ -1,0 +1,17 @@
+{
+  "description": "Cartoon skits and dialogue stories: a cast of characters with their own voices, moods and gestures, talking in sets (living room, classroom, office, street, study) with an automatic camera. Great for explainers-as-stories, ads, kids' learning, series. 9:16 or 16:9.",
+  "format": "9:16",
+  "host": "none",
+  "voice": {"voice": "Charon", "style": "warm storyteller narrator"},
+  "theme": {"bg": "#111827", "fg": "#ffffff", "accent": "#f59e0b", "muted": "#9ca3af", "danger": "#ef4444", "paper": "#fafaf9", "ink": "#1c1917", "fontHeading": "ArchivoBlack", "fontBody": "Inter", "fontMono": "SpaceMono"},
+  "look": "none",
+  "photo_sources": ["pexels", "openverse", "wikimedia"],
+  "captions": {"mode": "box", "size": 56},
+  "transitions": {"default": "cut", "section": "fade"},
+  "auto_sfx": true,
+  "progress_bar": false,
+  "chapter_titles": false,
+  "music": {"default_mood": "wonder", "volume": 0.14},
+  "ambience": "none",
+  "wpm": 160
+}

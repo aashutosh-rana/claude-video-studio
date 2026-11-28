@@ -9,11 +9,11 @@ from pathlib import Path
 
 import numpy as np
 
-from . import audio, ingest as ing, render, styles
+from . import audio, dialogue as dlg, ingest as ing, render, styles
 from .config import FORMATS, Settings
 from .effects import LOOKS, TRANSITION_SFX, TRANSITIONS, transition
 from .engines import EngineError, blender_version, code_version, cutout, motion_version, render_blender, render_motion
-from .host import ASSETS as CHARACTERS, EXPRESSIONS, PROPS, Rig, render_host_clip
+from .host import ASSETS as CHARACTERS, EXPRESSIONS, PROPS, Rig, find_character, render_host_clip
 from . import transcribe as tr
 from .media import ApiVoice, QuotaExhausted, api_keys, audio_duration, silences, to_wav
 from .visuals import NoPhotoFound, PhotoFetcher, rasterize_svg
@@ -22,7 +22,8 @@ CHUNK_WORDS = 200
 CHUNK_GAP = 0.45
 AUDIO_EXTS = (".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac", ".webm", ".aiff", ".aif")
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
-KINDS = ("photo", "image", "svg", "draw", "chalk", "motion", "parallax", "blender", "video", "footage")
+KINDS = ("photo", "image", "svg", "draw", "chalk", "motion", "parallax", "blender", "video", "footage", "dialogue")
+LINE_GAP = 0.3
 HOST_MODES = ("full", "corner", "none", "pop", "desk", "board")
 HOST_FX = ("walk_in", "walk_out", "wave_in", "wave_out")
 SCENE_COMPONENTS = (
@@ -97,9 +98,16 @@ class Scene:
 class Chunk:
     id: str
     scenes: list[Scene]
+    line_text: str | None = None
+    who: str | None = None
+    voice: str | None = None
+    style: str | None = None
+    line: dict | None = None
 
     @property
     def text(self) -> str:
+        if self.line_text is not None:
+            return self.line_text
         return "\n\n".join(s.narration.strip() for s in self.scenes)
 
 
@@ -151,7 +159,8 @@ def validate_script(script: dict) -> list[str]:
             elif sid in ids:
                 errors.append(f"{where}: duplicate id {sid}")
             ids.add(sid)
-            if not sc.get("narration", "").strip() and not sc.get("duration") and v.get("kind") != "footage":
+            v = normalize_visual(sc)
+            if not sc.get("narration", "").strip() and not sc.get("duration") and v.get("kind") not in ("footage", "dialogue"):
                 errors.append(f"{where}: needs narration (or a duration for videos without voice-over)")
             v = normalize_visual(sc)
             kind = v.get("kind")
@@ -161,6 +170,18 @@ def validate_script(script: dict) -> list[str]:
                 errors.append(f"{where}: photo needs query or asset")
             if kind == "motion" and v.get("component") not in SCENE_COMPONENTS:
                 errors.append(f"{where}: unknown motion component {v.get('component')}")
+            if kind == "dialogue":
+                cast = script.get("cast", {})
+                lines = sc.get("lines") or []
+                if not lines:
+                    errors.append(f"{where}: dialogue needs lines: [{{who, text}}]")
+                for li, ln in enumerate(lines):
+                    if not ln.get("text", "").strip():
+                        errors.append(f"{where}.lines[{li}]: empty text")
+                    if ln.get("who") not in cast:
+                        errors.append(f"{where}.lines[{li}]: who '{ln.get('who')}' is not in the script's cast")
+                    if ln.get("mood", "neutral") not in EXPRESSIONS:
+                        errors.append(f"{where}.lines[{li}]: mood must be one of {tuple(EXPRESSIONS)}")
             if kind == "footage" and not (v.get("path") and v.get("ranges")):
                 errors.append(f"{where}: footage needs a path and ranges (run `studio ingest` to create them)")
             if kind == "video" and not v.get("path"):
@@ -259,22 +280,38 @@ class Project:
         return (None if errors else script), errors
 
     def scenes(self, script: dict) -> list[Scene]:
+        self.cast = script.get("cast", {})
         return [
-            Scene(sc["id"], si, sc.get("narration", ""), normalize_visual(sc), sc)
+            Scene(sc["id"], si, " ".join(ln["text"] for ln in sc["lines"]) if sc.get("lines") else sc.get("narration", ""),
+                  normalize_visual(sc), sc)
             for si, sec in enumerate(script["sections"])
             for sc in sec["scenes"]
         ]
 
     def chunks(self, scenes: list[Scene]) -> list[Chunk]:
-        groups: list[list[Scene]] = []
+        groups: list[list[Scene] | Scene] = []
         for scene in scenes:
-            current = groups[-1] if groups else None
+            if scene.kind == "dialogue":
+                groups.append(scene)
+                continue
+            current = groups[-1] if groups and isinstance(groups[-1], list) else None
             if current and current[-1].section == scene.section and sum(s.words for s in current) + scene.words <= CHUNK_WORDS:
                 current.append(scene)
             else:
                 groups.append([scene])
-        out = []
-        for n, group in enumerate(groups, start=1):
+        out, n = [], 0
+        cast = getattr(self, "cast", {})
+        for group in groups:
+            if isinstance(group, Scene):
+                for ln in group.raw["lines"]:
+                    n += 1
+                    member = cast.get(ln["who"], {})
+                    voice = member.get("voice", self.settings.voice)
+                    style = member.get("style", self.settings.voice_style) + (f"; {ln['direction']}" if ln.get("direction") else "")
+                    who = re.sub(r"[^a-z0-9]+", "", ln["who"].lower())
+                    out.append(Chunk(f"line_{n:02d}-{who}-{_hash(ln['text'], voice, style)}", [group], ln["text"], ln["who"], voice, style, ln))
+                continue
+            n += 1
             text = "\n\n".join(s.narration.strip() for s in group)
             out.append(Chunk(f"chunk_{n:02d}-{_hash(text, self.settings.voice, self.settings.voice_style)}", group))
         return out
@@ -293,7 +330,7 @@ class Project:
             if not self.audio_path(chunk).exists():
                 missing.append(chunk)
         pending = {f"{c.id}.txt" for c in missing}
-        for old in jobs.glob("chunk_*.txt"):
+        for old in [*jobs.glob("chunk_*.txt"), *jobs.glob("line_*.txt")]:
             if old.name not in pending:
                 old.unlink()
         for chunk in missing:
@@ -309,7 +346,9 @@ class Project:
             "# Voice jobs\n\n"
             + ("" if self.voice_mode == "own" else f"Voice: **{self.settings.voice}**  \nStyle instruction: _{self.settings.voice_style}_\n\n")
             + f"{how}, e.g. `chunk_01-abcd1234.wav` (mp3/m4a/ogg also work).\n\n"
-            + ("Pending:\n\n" + "\n".join(f"- {c.id}.txt" for c in missing) if missing else "All chunks voiced.")
+            + ("Pending:\n\n" + "\n".join(
+                f"- {c.id}.txt" + (f"  (speaker {c.who}: voice **{c.voice}**, style _{c.style}_)" if c.who else "")
+                for c in missing) if missing else "All chunks voiced.")
             + "\n"
         )
         return missing
@@ -320,7 +359,7 @@ class Project:
 
         def job(chunk: Chunk) -> None:
             for attempt in range(2):
-                api.speech(chunk.text, self.audio_path(chunk))
+                api.speech(chunk.text, self.audio_path(chunk), chunk.voice, chunk.style)
                 if not tr.available():
                     break
                 getattr(self, "_aligned", {}).pop(chunk.id, None)
@@ -441,6 +480,15 @@ class Project:
                 script = self.root / (v.get("script") or f"blender/{scene.id}.py")
                 if not script.exists():
                     report.missing_blender.append({"id": scene.id, "brief": v.get("brief", ""), "path": str(script)})
+            elif scene.kind == "dialogue":
+                if v.get("set", "living") not in dlg.available_sets():
+                    report.asset_errors.append({"asset": scene.id, "error": f"set '{v.get('set')}' not found; available: {dlg.available_sets()}"})
+                for who in {ln["who"] for ln in scene.raw["lines"]}:
+                    char = getattr(self, "cast", {}).get(who, {}).get("character", who)
+                    try:
+                        find_character(char, [self.root / "characters"])
+                    except FileNotFoundError as exc:
+                        report.asset_errors.append({"asset": who, "error": f"{exc}. Create it with `studio character new {char} --project <slug>`"})
             elif scene.kind in ("video", "footage"):
                 p = self.root / v.get("path", "")
                 if not p.exists():
@@ -561,7 +609,7 @@ class Project:
         return list(zip(bounds[:-1], bounds[1:]))
 
     def host_settings(self, index: int, total: int, scene: Scene) -> tuple[str, tuple[str, ...]]:
-        if self.meta.get("host", self.style.get("host")) in (None, "none"):
+        if self.meta.get("host", self.style.get("host")) in (None, "none") or scene.kind == "dialogue":
             return "none", ()
         hd = self.style["host_defaults"]
         raw = scene.raw
@@ -609,7 +657,26 @@ class Project:
                 dur = float(scene.raw["duration"])
                 _, frames = render.scene_duration(dur, s.fps)
                 plan.append({"scene": scene, "chunk": None, "start": 0.0, "end": dur, "frames": frames, "words": None})
+        done_dialogue: set[str] = set()
         for chunk in chunks:
+            if chunk.who is not None:
+                scene = chunk.scenes[0]
+                if scene.id in done_dialogue:
+                    continue
+                done_dialogue.add(scene.id)
+                parts, words, t = [], [], 0.25
+                for lc in [c for c in chunks if c.who is not None and c.scenes[0].id == scene.id]:
+                    dur = audio_duration(self.audio_path(lc))
+                    parts.append({"chunk": lc, "start": t, "end": t + dur})
+                    aligned = self.chunk_words(lc, script)
+                    if aligned and aligned[0]:
+                        words += [(w.text, round(w.start + t, 3), round(w.end + t, 3)) for w in aligned[0]]
+                    t += dur + LINE_GAP
+                total = t + 0.2
+                _, frames = render.scene_duration(total, s.fps)
+                plan.append({"scene": scene, "chunk": None, "start": 0.0, "end": total, "frames": frames,
+                             "words": words or None, "dialogue": parts})
+                continue
             spans = self.timings(chunk, script)
             aligned = self.chunk_words(chunk, script)
             offset = 0
@@ -679,6 +746,8 @@ class Project:
             if sc.kind in ("motion", "draw", "chalk", "parallax"):
                 if sc.kind == "motion":
                     component, props = v["component"], self.substitute(v.get("props", {}), assets)
+                    if component in OVERLAY_COMPONENTS:
+                        props = {**props, "asScene": True}
                 elif sc.kind in ("draw", "chalk"):
                     component = "DrawSVG" if sc.kind == "draw" else "ChalkBoard"
                     props = {"svg": (self.root / "svg" / f"{sc.id}.svg").read_text(), "title": v.get("title")}
@@ -705,6 +774,23 @@ class Project:
                 p["video"] = out
                 if not out.exists():
                     blender_jobs.append((script_path, out, p["total"], int(v.get("samples", 32)), vw, vh))
+            if sc.kind == "dialogue":
+                cast = getattr(self, "cast", {})
+                chars = {who: cast.get(who, {}).get("character", who) for who in {ln["who"] for ln in sc.raw["lines"]}}
+                search = [self.root / "characters"]
+                char_keys = {w: find_character(c, search).read_text() for w, c in chars.items()}
+                lines = [dlg.Line(pt["chunk"].who, self.audio_path(pt["chunk"]), int(pt["start"] * s.fps), int(pt["end"] * s.fps),
+                                  pt["chunk"].line.get("mood", "neutral"), pt["chunk"].line.get("shot")) for pt in p["dialogue"]]
+                order = v.get("order") or list(dict.fromkeys(ln["who"] for ln in sc.raw["lines"]))
+                dkey = _hash([(ln.who, str(ln.audio), ln.start, ln.end, ln.mood, ln.shot) for ln in lines], v, char_keys,
+                             p["total"], vw, vh, code_version(), order)
+                (work / "dialogue").mkdir(exist_ok=True)
+                out = work / "dialogue" / f"{sc.id}-{dkey}.mp4"
+                p["video"] = out
+                if not out.exists():
+                    self.log(f"Rendering dialogue {sc.id} ({len(lines)} lines, set {v.get('set', 'living')})...")
+                    dlg.render_dialogue(chars, search, lines, v.get("set", "living"), p["total"], s.fps, (vw, vh), out,
+                                        v.get("camera", "auto"), order)
             if sc.kind == "footage":
                 src_path = self.root / v["path"]
                 info = ing.probe(src_path)
@@ -774,14 +860,17 @@ class Project:
             mode = p["mode"]
             photographic = sc.kind in ("photo", "image", "parallax")
             look = sc.raw.get("look") or sc.visual.get("look") or (style.get("look", "none") if photographic else "none")
-            key = _hash(p["chunk"].id if p["chunk"] else sc.raw.get("caption"), round(p["start"], 3), round(p["end"], 3), str(p["video"] or stills.get(sc.id)),
+            key = _hash(p["chunk"].id if p["chunk"] else [pt["chunk"].id for pt in p.get("dialogue") or []] or sc.raw.get("caption"), round(p["start"], 3), round(p["end"], 3), str(p["video"] or stills.get(sc.id)),
                         k % 4, s.caption_font, s.video_encoder, p["total"], s.width, s.height, cver, sc.narration, mode, p["fx"], char_key, look,
                         [str(o) for o in p["overlays"] + p["behind"]], style["captions"], sc.raw.get("expression"),
                         sc.raw.get("prop"), sc.raw.get("punch"), sc.raw.get("handheld"), p.get("words"), str(p.get("matte")))
             scene_audio = work / "scenes" / f"{sc.id}-{key}.wav"
             clip = work / "clips" / f"{sc.id}-{key}.mp4"
             if not scene_audio.exists():
-                if p.get("narration_audio"):
+                if p.get("dialogue"):
+                    dlg.dialogue_audio([(self.audio_path(pt["chunk"]), pt["start"]) for pt in p["dialogue"]], scene_audio,
+                                       p["frames"] / s.fps)
+                elif p.get("narration_audio"):
                     render.run(["ffmpeg", "-y", "-v", "error", "-i", str(p["narration_audio"]), "-af",
                                 f"apad=whole_dur={p['frames'] / s.fps:.4f}", "-t", f"{p['frames'] / s.fps:.4f}",
                                 "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(scene_audio)])
@@ -805,6 +894,7 @@ class Project:
                     host_mode=mode, host_clip=host_clip, host_fx=p["fx"], pop_hold=float(sc.raw.get("pop_hold", 3.5)),
                     overlays=p["overlays"], behind=p["behind"], punches=sc.raw.get("punch", []),
                     handheld=float(sc.raw.get("handheld", 0) or 0), visual_size=p["visual_size"], matte=p.get("matte"),
+                    caption_y=(f"{int(s.height * 0.8)}-h/2" if sc.kind == "dialogue" and not render.is_landscape(s) else None),
                     captions=caps,
                 ), clip, s)
                 self.log(f"  rendered {sc.id} ({p['frames'] / s.fps:.1f}s, {sc.kind}, host {mode})")

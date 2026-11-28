@@ -1,0 +1,33 @@
+{
+  "title": "The Night Before the Exam",
+  "description": "Asha and Ravi have one night left before their physics exam. A short cartoon skit (dialogue engine test).",
+  "tags": ["skit", "exam", "cartoon"],
+  "cast": {
+    "asha": {"character": "asha", "voice": "Kore", "style": "bright, slightly panicked student"},
+    "ravi": {"character": "ravi", "voice": "Puck", "style": "laid-back, joking student"},
+    "prof": {"character": "professor", "voice": "Charon", "style": "warm, wise old professor"}
+  },
+  "thumbnail": {"text": "One night left", "highlight": ["night"], "host": false},
+  "sections": [
+    {"heading": "Panic", "scenes": [
+      {"id": "k01_intro", "narration": "It's ten at night. The physics exam is tomorrow morning.",
+       "visual": {"kind": "motion", "component": "FlipClock", "props": {"values": ["10", "11", "12"], "label": "Hours to the exam", "position": "center"}}},
+      {"id": "k02_living", "visual": {"kind": "dialogue", "set": "living"},
+       "lines": [
+         {"who": "asha", "text": "Ravi, did you finish revising? The exam is tomorrow morning!", "mood": "skeptical"},
+         {"who": "ravi", "text": "Relax. I started an hour ago.", "mood": "smile"},
+         {"who": "asha", "text": "An hour ago?", "mood": "shocked"},
+         {"who": "ravi", "text": "Okay, maybe I need your help. Just a little.", "mood": "sad"}
+       ]},
+      {"id": "k03_class", "visual": {"kind": "dialogue", "set": "classroom", "camera": "auto"},
+       "lines": [
+         {"who": "prof", "text": "Don't read the chapter three times. Test yourself instead.", "mood": "smile"},
+         {"who": "asha", "text": "So, practice questions?", "mood": "thinking"},
+         {"who": "prof", "text": "Exactly. Remembering beats rereading, every time.", "mood": "neutral"},
+         {"who": "ravi", "text": "Now he tells us.", "mood": "angry"}
+       ]},
+      {"id": "k04_outro", "narration": "Test yourself, don't just reread. Follow for more study tips.",
+       "visual": {"kind": "motion", "component": "KeyPhrase", "props": {"text": "Test yourself, don't just [reread]"}}}
+    ]}
+  ]
+}

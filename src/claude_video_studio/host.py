@@ -23,12 +23,21 @@ EXPRESSIONS = {
     "skeptical": ("open", "skeptical", "X"),
     "smile": ("happy", "normal", "smile"),
     "thinking": ("up", "normal", "X"),
+    "angry": ("open", "angry", "frown"),
 }
 
 
+def find_character(name: str, search: list[Path] | None = None) -> Path:
+    for d in [*(search or []), ASSETS]:
+        p = d / f"{name}.svg"
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"character '{name}' not found (looked in {[str(d) for d in [*(search or []), ASSETS]]})")
+
+
 class Rig:
-    def __init__(self, name: str, height: int):
-        self.source = ASSETS / f"{name}.svg"
+    def __init__(self, name: str, height: int, search: list[Path] | None = None):
+        self.source = find_character(name, search)
         text = self.source.read_text()
         self.canvas = tuple(int(v) for v in re.search(r'viewBox="0 0 (\d+) (\d+)"', text).groups())
         self.height = height
@@ -57,8 +66,17 @@ class Rig:
 
     def _head_uncached(self, eyes: str, brows: str, mouth: str, angle: float) -> Image.Image:
         img = self.layers["head_base"].copy()
-        for layer in (f"mouth_{mouth}", "face", f"eyes_{eyes}", "glasses", f"brows_{brows}"):
-            img.alpha_composite(self.layers[layer])
+        L = self.layers
+        for layer in (
+            f"mouth_{mouth}" if f"mouth_{mouth}" in L else "mouth_X",
+            "face",
+            f"eyes_{eyes}" if f"eyes_{eyes}" in L else "eyes_open",
+            "glasses",
+            f"brows_{brows}" if f"brows_{brows}" in L else "brows_normal",
+            "hair_front",
+        ):
+            if layer in L:
+                img.alpha_composite(L[layer])
         if angle:
             pivot = (HEAD_PIVOT[0] * self.scale, HEAD_PIVOT[1] * self.scale)
             img = img.rotate(angle, resample=Image.BICUBIC, center=pivot)
@@ -66,7 +84,7 @@ class Rig:
 
     def frame(self, pose: str, eyes: str, brows: str, mouth: str, angle: float, dy: float, breath: float) -> Image.Image:
         img = Image.new("RGBA", self.size, (0, 0, 0, 0))
-        body = self.layers[f"body_{pose}"]
+        body = self.layers.get(f"body_{pose}", self.layers["body_rest"])
         if breath:
             bh = round(self.size[1] * (1 + breath))
             body = body.resize((self.size[0], bh), Image.BILINEAR)
@@ -107,8 +125,16 @@ def timeline(
     audio: Path, frames: int, fps: int, seed: int,
     expression: str = "neutral", prop: str | None = None, fx: tuple[str, ...] = (),
 ) -> list[HostState]:
-    base_eyes, base_brows, rest_mouth = EXPRESSIONS.get(expression, EXPRESSIONS["neutral"])
     samples, rate = _read_mono(audio)
+    return timeline_from_samples(samples, rate, frames, fps, seed, expression, prop, fx)
+
+
+def timeline_from_samples(
+    samples: np.ndarray, rate: int, frames: int, fps: int, seed: int,
+    expression: str = "neutral", prop: str | None = None, fx: tuple[str, ...] = (),
+    poses_allowed: tuple[str, ...] = ("rest", "explain", "point"),
+) -> list[HostState]:
+    base_eyes, base_brows, rest_mouth = EXPRESSIONS.get(expression, EXPRESSIONS["neutral"])
     hop = rate / fps
     energy, centroid = np.zeros(frames), np.zeros(frames)
     freqs = np.fft.rfftfreq(int(hop * 2), 1 / rate)
@@ -164,6 +190,7 @@ def timeline(
         quiet_ahead = not speaking[i : i + int(fps * 0.4)].any()
         if since > fps * 1.8 and (quiet_ahead or since > fps * 5):
             weights = {"rest": 0.45, "explain": 0.4, "point": 0.15} if speaking[i:].any() else {"rest": 1}
+            weights = {k: v for k, v in weights.items() if k in poses_allowed} or {"rest": 1}
             choice = rng.choices(list(weights), list(weights.values()))[0]
             if choice != pose:
                 pose, since = choice, 0

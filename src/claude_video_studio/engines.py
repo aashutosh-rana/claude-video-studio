@@ -32,7 +32,7 @@ def blender_version() -> str:
 def code_version() -> str:
     h = hashlib.sha1()
     pkg = Path(__file__).parent
-    for name in ("render.py", "host.py", "effects.py", "audio.py"):
+    for name in ("render.py", "host.py", "effects.py", "audio.py", "dialogue.py"):
         h.update((pkg / name).read_bytes())
     for f in sorted((ROOT / "assets" / "characters").rglob("*.svg")):
         h.update(f.read_bytes())

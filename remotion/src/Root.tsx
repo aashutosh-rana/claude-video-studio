@@ -130,11 +130,17 @@ const withDelay = (Inner: AnyFC): AnyFC => {
   const Delayed: AnyFC = (props) => {
     const { fps } = useVideoConfig();
     const delay = Math.round(Number(props.delaySec ?? 0) * fps);
-    if (delay <= 0) return <Inner {...props} />;
-    return (
+    const content = delay <= 0 ? <Inner {...props} /> : (
       <Sequence from={delay}>
         <Inner {...props} />
       </Sequence>
+    );
+    if (!props.asScene) return content;
+    const th = { ...defaultTheme, ...((props.theme as Partial<Theme>) ?? {}) };
+    return (
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${th.bg} 0%, #05070d 100%)` }}>
+        {content}
+      </AbsoluteFill>
     );
   };
   return Delayed;

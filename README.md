@@ -26,12 +26,13 @@ creative work happens in your Claude Code session.
 | **66 motion components** | Maps and globe zooms, timelines, charts, counters, kinetic text, newspapers, documents, case files, verdict cards, blueprint X-ray, force diagrams, blast-wave and flood physics, size comparisons, receipts, tier lists, chat and telegram messages, before/after sliders, quizzes, leaderboards, phone mock-ups, logo reveals, brand outros, overlays (countdown clocks, lower thirds, stamps, giant words behind the speaker...). [See all with previews](docs/CATALOG.md). |
 | **3D** | Blender scenes scripted by Claude: explosions, collapses (rigid bodies), cutaways, exploded views, scale comparisons, camera moves. |
 | **A presenter** | "The Professor": an animated host who lip-syncs to the narration, blinks, gestures, has 6 expressions and props, and works full-size, in the corner, popping in, at a desk or at a chalkboard. Or no host. |
+| **Cartoon dialogue** | A cast of characters you design (skin, hair, outfits, glasses, beards), each with their own voice, moods and gestures, talking in sets (living room, classroom, office, street, study) with an automatic camera. Skits, ads as conversations, learning stories. |
 | **Talking head** | Bring your own footage: transcription with smart correction, silence and filler cuts, face-following reframe to vertical, karaoke captions, punch-ins on key words, words *behind* you (person cut-out). |
 | **Voice** | Gemini TTS via API key, or Claude drives Google AI Studio in Chrome (free tier). Or your own recording, or music only. Whisper checks every voice chunk against the script. |
 | **Sound** | Generated sound effects (whoosh, riser, boom, stinger, heartbeat, typewriter...), ambience and mood music; ducking under the voice; -14 LUFS loudness. No copyright claims. |
 | **Images** | Wikimedia Commons, Openverse and Pexels with licences and credits tracked; a review sheet so Claude catches wrong pictures. |
 | **Finishing** | 12 transitions, 7 film looks, captions (outline, box, karaoke; Hindi supported), chapters, progress bar, thumbnail, description, SRT, vertical Short cut-downs. |
-| **6 styles** | `documentary`, `explainer`, `story`, `product`, `talking-head`, `tutorial`; make your own with `/new-style`. |
+| **7 styles** | `documentary`, `explainer`, `story`, `product`, `talking-head`, `tutorial`, `skit`; make your own with `/new-style`. |
 
 ## Examples
 
@@ -40,8 +41,8 @@ creative work happens in your Claude Code session.
 | ![Halifax](docs/examples/halifax-documentary.jpg) | ![Modi](docs/examples/modi-explainer-vertical.jpg) |
 | **Story (16:9, no host)** | **Product reel (9:16, music only)** |
 | ![St. Francis Dam](docs/examples/st-francis-story.jpg) | ![Product](docs/examples/product-reel.jpg) |
-| **Talking head (your footage → 9:16)** | |
-| ![Talking head](docs/examples/talking-head.jpg) | |
+| **Talking head (your footage → 9:16)** | **Cartoon dialogue skit (9:16)** |
+| ![Talking head](docs/examples/talking-head.jpg) | ![Skit](docs/examples/exam-skit-vertical.jpg) |
 
 The scripts for these are in [`examples/`](examples/). Build one with `uv run studio demo halifax-showcase`.
 
@@ -72,6 +73,7 @@ Open Claude Code in the repo and type a command, or just describe the video. The
 | `/product`, `/ad` | Promos with your logo, colours, screenshots; `/ad` builds 3 hook variants |
 | `/tutorial` | Screen-recording walkthroughs with zooms and steps |
 | `/talking-head` | Edits your own camera footage |
+| `/skit` | Cartoon dialogue between characters you design |
 | `/hooks`, `/series` | Hook lines; series and content calendars |
 | `/new-style` | A new reusable look with its own command |
 
@@ -85,6 +87,7 @@ studio ingest <project> media/talk.mp4   transcribe and draft scenes from your f
 studio build <project>        render final.mp4 + thumbnail + captions + description
 studio short <project> <from> <to>       vertical cut-down
 studio catalog [Component]    list components / example props
+studio character new <name> --project <p> --hair long --outfit kurta ...   design a cast member
 studio styles | doctor | demo
 ```
 

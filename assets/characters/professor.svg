@@ -274,4 +274,21 @@
   <g id="mouth_frown">
     <path d="M418,542 Q450,522 482,542" stroke="#6b2e24" stroke-width="7" fill="none" stroke-linecap="round"/>
   </g>
+  <g id="eyes_left">
+    <ellipse cx="395" cy="388" rx="22" ry="21" fill="#ffffff" stroke="#8a6a55" stroke-width="3"/>
+    <ellipse cx="505" cy="388" rx="22" ry="21" fill="#ffffff" stroke="#8a6a55" stroke-width="3"/>
+    <circle cx="389" cy="391" r="10" fill="#3a2a22"/>
+    <circle cx="499" cy="391" r="10" fill="#3a2a22"/>
+    <circle cx="402" cy="386" r="3.5" fill="#ffffff"/>
+    <circle cx="512" cy="386" r="3.5" fill="#ffffff"/>
+  </g>
+  <g id="eyes_right">
+    <ellipse cx="395" cy="388" rx="22" ry="21" fill="#ffffff" stroke="#8a6a55" stroke-width="3"/>
+    <ellipse cx="505" cy="388" rx="22" ry="21" fill="#ffffff" stroke="#8a6a55" stroke-width="3"/>
+    <circle cx="404" cy="391" r="10" fill="#3a2a22"/>
+    <circle cx="514" cy="391" r="10" fill="#3a2a22"/>
+    <circle cx="402" cy="386" r="3.5" fill="#ffffff"/>
+    <circle cx="512" cy="386" r="3.5" fill="#ffffff"/>
+  </g>
+  <g id="brows_angry"><path d="M362,326 C380,330 405,340 428,352 C420,358 400,350 382,346 C372,342 364,336 362,326 Z" fill="#dcdcdc" stroke="#a9a9a9" stroke-width="4"/><path d="M538,326 C520,330 495,340 472,352 C480,358 500,350 518,346 C528,342 536,336 538,326 Z" fill="#dcdcdc" stroke="#a9a9a9" stroke-width="4"/></g>
 </svg>

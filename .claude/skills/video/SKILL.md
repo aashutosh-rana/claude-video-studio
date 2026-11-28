@@ -23,7 +23,9 @@ Decide, without asking unless the topic itself is unclear:
 - **format**: YouTube 16:9; Reels/Shorts/TikTok 9:16; feed 4:5 or 1:1;
 - **length**: YouTube 8-25 min, reels 20-60 s, ads 15-30 s;
 - **voice**: `ai` (default), `own`, `none` (music only), `footage` (their video);
-- **host**: the Professor (`professor`) or `none`.
+- **host**: the Professor (`professor`) or `none`;
+- **dialogue**: if the brief is a conversation, skit or story with characters, use `dialogue` scenes with a `cast`
+  (see `/skit` and `docs/SCRIPT.md`); design characters with `uv run studio character new`.
 State your choices in one line and continue.
 
 ## 2. Create the project

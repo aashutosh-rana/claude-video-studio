@@ -78,9 +78,11 @@ class ApiVoice:
                 raise QuotaExhausted("All Gemini API keys are out of quota")
             return self.active, self.clients[self.active]
 
-    def speech(self, text: str, out: Path) -> None:
+    def speech(self, text: str, out: Path, voice: str | None = None, style: str | None = None) -> None:
         import base64
         import io
+
+        voice, style = voice or self.voice, style or self.style
 
         def call():
             idx, client = self._client()
@@ -89,10 +91,10 @@ class ApiVoice:
                     model=self.model,
                     input=[{"type": "user_input", "content": [{
                         "type": "text", "text": text,
-                        "annotations": [{"type": "speech_metadata", "style": self.style}],
+                        "annotations": [{"type": "speech_metadata", "style": style}],
                     }]}],
                     response_format={"type": "audio"},
-                    generation_config={"speech_config": [{"voice": self.voice}]},
+                    generation_config={"speech_config": [{"voice": voice}]},
                 )
             except Exception as exc:
                 code = getattr(exc, "code", None) or getattr(exc, "status_code", None)

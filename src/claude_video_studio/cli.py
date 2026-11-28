@@ -149,12 +149,53 @@ def cmd_demo(args, settings: Settings) -> None:
     if report.missing_voice and not api_keys():
         if shutil.which("say"):
             print("No Gemini API key: using your Mac's built-in voice as a placeholder narrator.", file=sys.stderr)
-            for job in (root / "voice_jobs").glob("chunk_*.txt"):
-                subprocess.run(["say", "-r", "170", "-o", str(root / "voice_inbox" / f"{job.stem}.aiff"), "-f", str(job)], check=True)
+            voices = ["Samantha", "Daniel", "Karen", "Fred", "Moira", "Rishi", "Tessa", "Ralph"]
+            speakers: dict[str, str] = {}
+            for job in sorted([*(root / "voice_jobs").glob("chunk_*.txt"), *(root / "voice_jobs").glob("line_*.txt")]):
+                cmd = ["say", "-r", "170", "-o", str(root / "voice_inbox" / f"{job.stem}.aiff"), "-f", str(job)]
+                if job.stem.startswith("line_"):
+                    who = job.stem.split("-")[1]
+                    speakers.setdefault(who, voices[len(speakers) % len(voices)])
+                    if subprocess.run(["say", "-v", speakers[who], "-o", "/dev/null", "x"], capture_output=True).returncode == 0:
+                        cmd[1:1] = ["-v", speakers[who]]
+                subprocess.run(cmd, check=True)
         else:
             sys.exit(f"Voice needed: generate the files listed in {root / 'voice_jobs'} and rerun `studio demo {args.example}`.")
     args.project, args.music = str(root), None
     cmd_build(args, settings)
+
+
+def cmd_character(args, settings: Settings) -> None:
+    from . import characters as ch
+    from .dialogue import available_sets
+    from .host import ASSETS, EXPRESSIONS, Rig
+
+    out_dir = (_project(args.project, settings).root / "characters") if args.project else ASSETS
+    if args.action == "list":
+        found = sorted({p.stem for d in ([out_dir, ASSETS] if args.project else [ASSETS]) if d.exists() for p in d.glob("*.svg")})
+        _print({"characters": found, "sets": available_sets(), "hair": ch.HAIRS, "outfits": ch.OUTFITS, "skins": list(ch.SKINS)})
+        return
+    if not args.name:
+        sys.exit("give a character name")
+    if args.action == "new":
+        path = ch.build(args.name, args.skin, args.hair, args.hair_color, args.facial, args.glasses, args.outfit,
+                        args.outfit_color, args.accent, args.bindi, args.earrings, args.lipstick, args.cap_color, out_dir)
+        args.action = "preview"
+        print(f"created {path}", file=sys.stderr)
+    if args.action == "preview":
+        from PIL import Image
+
+        rig = Rig(args.name, 360, [out_dir])
+        cells = [rig.frame(pose, *(EXPRESSIONS[e][:2]), m, 0, 0, 0) for pose, e, m in
+                 (("rest", "neutral", "X"), ("explain", "smile", "C"), ("point", "shocked", "E"), ("wave", "angry", "frown"),
+                  ("thinking", "thinking", "X"), ("rest", "sad", "frown"))]
+        w, h = cells[0].size
+        sheet = Image.new("RGBA", (w * len(cells), h), (40, 46, 60, 255))
+        for i, c in enumerate(cells):
+            sheet.alpha_composite(c, (i * w, 0))
+        out = out_dir / f"{args.name}.preview.jpg"
+        sheet.convert("RGB").save(out)
+        _print({"character": args.name, "preview": str(out)})
 
 
 def cmd_short(args, settings: Settings) -> None:
@@ -247,6 +288,24 @@ def main() -> None:
     p.add_argument("--refresh", action="store_true", help="re-read components from Remotion and re-render the gallery")
     p.add_argument("--write", action="store_true", help="write docs/CATALOG.md")
     p.set_defaults(fn=cmd_catalog)
+
+    p = sub.add_parser("character", help="create, preview or list cast characters for dialogue scenes")
+    p.add_argument("action", choices=["new", "preview", "list"])
+    p.add_argument("name", nargs="?")
+    p.add_argument("--project", default=None, help="save into this project's characters/ (default: shared library)")
+    p.add_argument("--skin", default="medium", help="light | medium | tan | brown | dark | #hex")
+    p.add_argument("--hair", default="short", help="bald | short | buzz | long | bun | curly | cap | ponytail")
+    p.add_argument("--hair-color", default="#2b1d14")
+    p.add_argument("--facial", default="none", help="none | beard | mustache | stubble")
+    p.add_argument("--glasses", default="none", help="none | round | square")
+    p.add_argument("--outfit", default="tshirt", help="tshirt | shirt | jacket | kurta | hoodie | saree")
+    p.add_argument("--outfit-color", default="#2563eb")
+    p.add_argument("--accent", default="#f59e0b")
+    p.add_argument("--cap-color", default="#dc2626")
+    p.add_argument("--bindi", action="store_true")
+    p.add_argument("--earrings", action="store_true")
+    p.add_argument("--lipstick", action="store_true")
+    p.set_defaults(fn=cmd_character)
 
     p = sub.add_parser("short", help="cut a vertical Short from the built video between two scene ids")
     p.add_argument("project")

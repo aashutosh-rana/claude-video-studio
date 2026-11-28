@@ -39,6 +39,7 @@ Everything below is validated by `studio status`; unknown names are reported wit
   "thumbnail": {"text": "2-5 words", "asset": "name", "query": "stock search", "highlight": ["word"],
                 "expression": "shocked", "pose": "point", "marks": [{"type": "arrow", "x": 0.5, "y": 0.4}],
                 "badge": "1917", "host": true},
+  "cast": {"asha": {"character": "asha", "voice": "Kore", "style": "bright, curious student"}},
   "assets": {
     "harbour": {"file": "File:Exact Wikimedia Commons title.jpg"},
     "modi": {"query": "search words", "source": "wikimedia | openverse | pexels"},
@@ -94,6 +95,20 @@ The first and last scenes get the style's host defaults (usually full-size with 
 | `blender` | optional `script`, `samples` | Claude writes `blender/<scene_id>.py` using the `yb` helper library. |
 | `video` | `path`, `start`, `speed`, `fit: cover/contain`, `audio: mute/mix`, `volume` | Your footage or screen recording as B-roll. |
 | `footage` | `path`, `ranges`, `reframe`, `matte` | Talking-head segments created by `studio ingest`; audio is the narration. |
+| `dialogue` | `set`, `camera: auto/wide/two/close`, `order` | Characters from `cast` talk; the scene has `"lines"` instead of `"narration"`. |
+
+## Dialogue scenes
+
+```json
+{"id": "k02_living", "visual": {"kind": "dialogue", "set": "living | classroom | office | street | study", "camera": "auto"},
+ "lines": [{"who": "asha", "text": "Did you finish revising?", "mood": "skeptical", "direction": "whispering", "shot": "close"}]}
+```
+
+Each line is its own voice job (`voice_jobs/line_NN-<who>-<hash>.txt`) in that cast member's voice and style. Characters
+lip-sync their own lines, listeners look at the speaker, moods set expressions (`neutral, shocked, sad, skeptical, smile,
+thinking, angry`), and the camera picks wide / two-shot / close-up shots (follows the speaker in 9:16).
+Characters: `studio character new <name> --project <slug> --skin ... --hair ... --outfit ...` (see `studio character list`);
+the built-in `professor` works too.
 
 ## Blender helper (`yb`)
 
